@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio Template Editor</title>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Lora', 'Georgia', 'serif'],
+            body:    ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            cream:  '#F6F3EE',
+            ink:    '#1C1C1A',
+            muted:  '#7C7B74',
+            border: '#E3DDD5',
+            gold:   '#C8996A',
+            surface:'#FFFFFF',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer base {
+      body { @apply bg-[#111110] text-ink font-body; }
+    }
+    
+    #sidebar-content::-webkit-scrollbar { width: 4px; }
+    #sidebar-content::-webkit-scrollbar-track { background: transparent; }
+    #sidebar-content::-webkit-scrollbar-thumb { @apply bg-[#2a2a28] rounded-full; }
+
+    @media (max-width: 768px) {
+      #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        height: 100dvh; /* Use dynamic viewport height for mobile browsers */
+        width: 85%;
+        max-width: 320px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+      #sidebar.open {
+        transform: translateX(0);
+      }
+      #sidebar-overlay {
+        display: none;
+      }
+      #sidebar.open + #sidebar-overlay {
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased overflow-hidden">
+<div id="app" class="flex h-screen w-full relative">
+
+  <!-- Sidebar Overlay for Mobile -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-[90] md:hidden"></div>
+
+  <!-- Mobile Toggle Button -->
+  <button id="mobile-sidebar-toggle" class="md:hidden fixed bottom-6 right-6 z-[60] bg-gold text-ink px-6 py-4 rounded-full shadow-2xl font-bold uppercase text-[10px] tracking-widest flex items-center gap-2">
+    <span>Edit Portfolio</span>
+  </button>
+
+  <!-- ══════════════ SIDEBAR ══════════════ -->
+  <aside id="sidebar" class="w-[340px] flex-shrink-0 bg-[#111110] border-r border-[#2a2a28] flex flex-col h-full">
+    <div class="p-5 border-b border-[#2a2a28] flex items-center justify-between">
+      <div>
+        <h1 class="font-display text-gold font-semibold text-lg">Portfolio Builder</h1>
+        <p class="text-[9px] text-[#5a5a55] uppercase tracking-widest mt-1">Responsive Designer v1.1</p>
+      </div>
+      <button id="close-sidebar" class="md:hidden text-[#5a5a55] text-2xl p-2">&times;</button>
+    </div>
+
+    <!-- TABS NAVIGATION -->
+    <nav id="sidebar-tabs" class="flex border-b border-[#2a2a28] overflow-x-auto scrollbar-hide bg-[#0f0f0e]">
+      <button class="tab-btn active p-3 flex-shrink-0 text-[9px] font-bold uppercase tracking-widest text-[#5a5a55] border-b-2 border-transparent transition-all hover:text-white [&.active]:text-gold [&.active]:border-gold" data-tab="basics">Basics</button>
+      <button class="tab-btn p-3 flex-shrink-0 text-[9px] font-bold uppercase tracking-widest text-[#5a5a55] border-b-2 border-transparent transition-all hover:text-white [&.active]:text-gold [&.active]:border-gold" data-tab="experience">Exp.</button>
+      <button class="tab-btn p-3 flex-shrink-0 text-[9px] font-bold uppercase tracking-widest text-[#5a5a55] border-b-2 border-transparent transition-all hover:text-white [&.active]:text-gold [&.active]:border-gold" data-tab="projects">Projects</button>
+      <button class="tab-btn p-3 flex-shrink-0 text-[9px] font-bold uppercase tracking-widest text-[#5a5a55] border-b-2 border-transparent transition-all hover:text-white [&.active]:text-gold [&.active]:border-gold" data-tab="education">Edu.</button>
+      <button class="tab-btn p-3 flex-shrink-0 text-[9px] font-bold uppercase tracking-widest text-[#5a5a55] border-b-2 border-transparent transition-all hover:text-white [&.active]:text-gold [&.active]:border-gold" data-tab="skills">Skills</button>
+    </nav>
+
+    <div id="sidebar-content" class="flex-1 overflow-y-auto p-5 space-y-6 pb-24">
+      
+      <!-- BASICS PANEL -->
+      <div class="tab-panel space-y-4 active" id="tab-basics">
+        <p class="text-[10px] font-bold text-gold uppercase tracking-widest">Personal Info</p>
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-[#5a5a55] mb-2">Full Name</label>
+          <input class="w-full bg-[#1a1a18] border border-[#2e2e2c] rounded-md p-2 text-sm text-white focus:border-gold outline-none" id="f-name" type="text" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[9px] uppercase tracking-widest text-[#5a5a55] mb-2">Initials</label>
+            <input class="w-full bg-[#1a1a18] border border-[#2e2e2c] rounded-md p-2 text-sm text-white focus:border-gold outline-none" id="f-initials" type="text" maxlength="3" />
+          </div>
+          <div>
+            <label class="block text-[9px] uppercase tracking-widest text-[#5a5a55] mb-2">Location</label>
+            <input class="w-full bg-[#1a1a18] border border-[#2e2e2c] rounded-md p-2 text-sm text-white focus:border-gold outline-none" id="f-location" type="text" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-[#5a5a55] mb-2">Job Title</label>
+          <input class="w-full bg-[#1a1a18] border border-[#2e2e2c] rounded-md p-2 text-sm text-white focus:border-gold outline-none" id="f-title" type="text" />
+        </div>
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-[#5a5a55] mb-2">Short Tagline</label>
+          <textarea class="w-full bg-[#1a1a18] border border-[#2e2e2c] rounded-md p-2 text-sm text-white focus:border-gold outline-none h-16" id="f-tagline"></textarea>
+        </div>
+        
+        <p class="text-[10px] font-bold text-gold uppercase tracking-widest pt-4">Contact Info</p>
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-[#5a5a55] mb-2">Email</label>
+          <input class="w-full bg-[#1a1a18] border border-[#2e2e2c] rounded-md p-2 text-sm text-white focus:border-gold outline-none" id="f-email" type="email" />
+        </div>
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-[#5a5a55] mb-2">LinkedIn URL</label>
+          <input class="w-full bg-[#1a1a18] border border-[#2e2e2c] rounded-md p-2 text-sm text-white focus:border-gold outline-none" id="f-linkedin" type="url" />
+        </div>
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-[#5a5a55] mb-2">Contact Blurb</label>
+          <textarea class="w-full bg-[#1a1a18] border border-[#2e2e2c] rounded-md p-2 text-sm text-white focus:border-gold outline-none h-20" id="f-contact-blurb"></textarea>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE PANEL -->
+      <div class="tab-panel hidden space-y-4" id="tab-experience">
+        <p class="text-[10px] font-bold text-gold uppercase tracking-widest">Work Experience</p>
+        <div id="exp-list" class="space-y-4"></div>
+        <button class="w-full py-3 border border-dashed border-[#2e2e2c] text-[#5a5a55] text-[10px] font-bold uppercase tracking-widest hover:border-gold hover:text-gold transition-all rounded-lg" id="btn-add-exp">+ Add Experience</button>
+      </div>
+
+      <!-- PROJECTS PANEL -->
+      <div class="tab-panel hidden space-y-4" id="tab-projects">
+        <p class="text-[10px] font-bold text-gold uppercase tracking-widest">Selected Projects</p>
+        <div id="proj-list" class="space-y-4"></div>
+        <button class="w-full py-3 border border-dashed border-[#2e2e2c] text-[#5a5a55] text-[10px] font-bold uppercase tracking-widest hover:border-gold hover:text-gold transition-all rounded-lg" id="btn-add-proj">+ Add Project</button>
+      </div>
+
+      <!-- EDUCATION PANEL -->
+      <div class="tab-panel hidden space-y-4" id="tab-education">
+        <p class="text-[10px] font-bold text-gold uppercase tracking-widest">Education</p>
+        <div id="edu-list" class="space-y-4"></div>
+        <button class="w-full py-3 border border-dashed border-[#2e2e2c] text-[#5a5a55] text-[10px] font-bold uppercase tracking-widest hover:border-gold hover:text-gold transition-all rounded-lg" id="btn-add-edu">+ Add Education</button>
+      </div>
+
+      <!-- SKILLS PANEL -->
+      <div class="tab-panel hidden space-y-4" id="tab-skills">
+        <p class="text-[10px] font-bold text-gold uppercase tracking-widest">Skills & Tools</p>
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-[#5a5a55] mb-2">Design Skills</label>
+          <textarea class="w-full bg-[#1a1a18] border border-[#2e2e2c] rounded-md p-2 text-sm text-white focus:border-gold outline-none h-20" id="f-skills-design" placeholder="Figma, UI/UX..."></textarea>
+        </div>
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-[#5a5a55] mb-2">Dev Skills</label>
+          <textarea class="w-full bg-[#1a1a18] border border-[#2e2e2c] rounded-md p-2 text-sm text-white focus:border-gold outline-none h-20" id="f-skills-dev" placeholder="React, Tailwind..."></textarea>
+        </div>
+        <div>
+          <label class="block text-[9px] uppercase tracking-widest text-[#5a5a55] mb-2">Other Tools</label>
+          <textarea class="w-full bg-[#1a1a18] border border-[#2e2e2c] rounded-md p-2 text-sm text-white focus:border-gold outline-none h-20" id="f-skills-tools" placeholder="Notion, Jira..."></textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ACTION FOOTER (Sticky to sidebar bottom) -->
+    <div class="mt-auto p-5 border-t border-[#2a2a28] bg-[#0f0f0e] flex gap-3 relative z-20">
+      <button id="btn-export" class="flex-1 bg-gold text-ink font-bold text-[11px] py-4 rounded-md hover:bg-opacity-90 transition-all uppercase tracking-widest">Export Portfolio</button>
+      <button id="btn-reset" class="px-4 border border-[#2e2e2c] text-[#5a5a55] rounded-md hover:text-red-500 hover:border-red-500 transition-all">↺</button>
+    </div>
+  </aside>
+
+  <!-- ══════════════ PREVIEW PANE ══════════════ -->
+  <main class="flex-1 flex flex-col bg-[#0f0f0e] min-w-0">
+    <div class="h-12 border-b border-[#2a2a28] flex items-center justify-between px-6 flex-shrink-0">
+      <div class="flex gap-2">
+        <div class="w-3 h-3 rounded-full bg-[#ff5f57]"></div>
+        <div class="w-3 h-3 rounded-full bg-[#febc2e]"></div>
+        <div class="w-3 h-3 rounded-full bg-[#28c840]"></div>
+        <span class="ml-2 text-[10px] text-[#5a5a55] font-bold tracking-widest uppercase self-center hidden sm:inline">Preview</span>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-hidden p-0 md:p-8 flex justify-center bg-[#0a0a09]">
+      <iframe id="preview-frame" class="w-full h-full max-w-5xl bg-white shadow-2xl md:rounded-lg" title="Portfolio Preview"></iframe>
+    </div>
+  </main>
+
+</div>
+
+<script>
+// --- DATA DEFAULTS ---
+const DEFAULTS = {
+  name: 'Alex Rivera',
+  initials: 'AR',
+  title: 'Senior Product Designer',
+  location: 'San Francisco, CA',
+  tagline: 'I design digital products that feel inevitable — where every interaction is clear and complexity quietly disappears.',
+  email: 'alex@example.com',
+  linkedin: 'https://linkedin.com/in/alexrivera',
+  contactBlurb: 'Open to senior IC roles and advisory projects.',
+  footerName: 'Alex Rivera',
+  footerYear: '2026',
+  skillsDesign: 'Figma, Prototyping, Design Systems, User Research',
+  skillsDev: 'HTML / CSS, React, Tailwind CSS',
+  skillsTools: 'Notion, Linear, Miro',
+  experience: [
+    { title: 'Lead Designer', company: 'Luminary', dates: '2022 — Present', desc: 'Own end-to-end design of SaaS analytics platform.', tags: 'Figma, SaaS' }
+  ],
+  projects: [
+    { title: 'Analytics Dashboard', category: 'Product Design', desc: 'Complete redesign of data visualization suite.', tags: 'UI/UX', url: '#' }
+  ],
+  education: [
+    { degree: 'Graphic Design', school: 'RISD', dates: '2014 — 2018' }
+  ],
+};
+
+let state = JSON.parse(JSON.stringify(DEFAULTS));
+
+// --- UI LOGIC ---
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebar-overlay');
+const toggleBtn = document.getElementById('mobile-sidebar-toggle');
+const closeBtn = document.getElementById('close-sidebar');
+
+const toggleSidebar = () => sidebar.classList.toggle('open');
+toggleBtn.addEventListener('click', toggleSidebar);
+closeBtn.addEventListener('click', toggleSidebar);
+overlay.addEventListener('click', toggleSidebar);
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+    
+    // Auto-scroll sidebar content back to top when changing tabs
+    document.getElementById('sidebar-content').scrollTop = 0;
+  });
+});
+
+// --- STATE BINDING ---
+const FIELD_MAP = {
+  'f-name': 'name',
+  'f-initials': 'initials',
+  'f-title': 'title',
+  'f-location': 'location',
+  'f-tagline': 'tagline',
+  'f-email': 'email',
+  'f-linkedin': 'linkedin',
+  'f-contact-blurb': 'contactBlurb',
+  'f-skills-design': 'skillsDesign',
+  'f-skills-dev': 'skillsDev',
+  'f-skills-tools': 'skillsTools'
+};
+
+function initFields() {
+  Object.entries(FIELD_MAP).forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.value = state[key];
+      el.oninput = () => { state[key] = el.value; renderPreview(); };
+    }
+  });
+}
+
+function renderExpList() {
+  const container = document.getElementById('exp-list'); container.innerHTML = '';
+  state.experience.forEach((exp, i) => {
+    const card = document.createElement('div');
+    card.className = 'bg-[#1a1a18] border border-[#2e2e2c] rounded-lg p-3 space-y-2';
+    card.innerHTML = `
+      <div class="flex justify-between items-center"><span class="text-[8px] text-[#5a5a55] font-bold uppercase tracking-widest">Job ${i+1}</span><button class="text-[10px] text-red-500" onclick="removeExp(${i})">Remove</button></div>
+      <input class="w-full bg-[#0f0f0e] border border-[#2e2e2c] rounded p-2 text-xs text-white" value="${esc(exp.title)}" placeholder="Title" oninput="state.experience[${i}].title=this.value;renderPreview()">
+      <input class="w-full bg-[#0f0f0e] border border-[#2e2e2c] rounded p-2 text-xs text-white" value="${esc(exp.company)}" placeholder="Company" oninput="state.experience[${i}].company=this.value;renderPreview()">
+      <input class="w-full bg-[#0f0f0e] border border-[#2e2e2c] rounded p-2 text-xs text-white" value="${esc(exp.dates)}" placeholder="Dates" oninput="state.experience[${i}].dates=this.value;renderPreview()">
+      <textarea class="w-full bg-[#0f0f0e] border border-[#2e2e2c] rounded p-2 text-xs text-white h-16" oninput="state.experience[${i}].desc=this.value;renderPreview()">${esc(exp.desc)}</textarea>
+    `;
+    container.appendChild(card);
+  });
+}
+window.removeExp = (i) => { state.experience.splice(i,1); renderExpList(); renderPreview(); };
+document.getElementById('btn-add-exp').onclick = () => { state.experience.push({title:'',company:'',dates:'',desc:'',tags:''}); renderExpList(); };
+
+function renderProjList() {
+  const container = document.getElementById('proj-list'); container.innerHTML = '';
+  state.projects.forEach((proj, i) => {
+    const card = document.createElement('div');
+    card.className = 'bg-[#1a1a18] border border-[#2e2e2c] rounded-lg p-3 space-y-2';
+    card.innerHTML = `
+      <div class="flex justify-between items-center"><span class="text-[8px] text-[#5a5a55] font-bold uppercase tracking-widest">Project ${i+1}</span><button class="text-[10px] text-red-500" onclick="removeProj(${i})">Remove</button></div>
+      <input class="w-full bg-[#0f0f0e] border border-[#2e2e2c] rounded p-2 text-xs text-white" value="${esc(proj.title)}" placeholder="Title" oninput="state.projects[${i}].title=this.value;renderPreview()">
+      <textarea class="w-full bg-[#0f0f0e] border border-[#2e2e2c] rounded p-2 text-xs text-white h-16" oninput="state.projects[${i}].desc=this.value;renderPreview()">${esc(proj.desc)}</textarea>
+    `;
+    container.appendChild(card);
+  });
+}
+window.removeProj = (i) => { state.projects.splice(i,1); renderProjList(); renderPreview(); };
+document.getElementById('btn-add-proj').onclick = () => { state.projects.push({title:'',category:'',desc:'',tags:''}); renderProjList(); };
+
+function renderEduList() {
+  const container = document.getElementById('edu-list'); container.innerHTML = '';
+  state.education.forEach((edu, i) => {
+    const card = document.createElement('div');
+    card.className = 'bg-[#1a1a18] border border-[#2e2e2c] rounded-lg p-3 space-y-2';
+    card.innerHTML = `
+      <div class="flex justify-between items-center"><span class="text-[8px] text-[#5a5a55] font-bold uppercase tracking-widest">Edu ${i+1}</span><button class="text-[10px] text-red-500" onclick="removeEdu(${i})">Remove</button></div>
+      <input class="w-full bg-[#0f0f0e] border border-[#2e2e2c] rounded p-2 text-xs text-white" value="${esc(edu.degree)}" placeholder="Degree" oninput="state.education[${i}].degree=this.value;renderPreview()">
+      <input class="w-full bg-[#0f0f0e] border border-[#2e2e2c] rounded p-2 text-xs text-white" value="${esc(edu.school)}" placeholder="School" oninput="state.education[${i}].school=this.value;renderPreview()">
+    `;
+    container.appendChild(card);
+  });
+}
+window.removeEdu = (i) => { state.education.splice(i,1); renderEduList(); renderPreview(); };
+document.getElementById('btn-add-edu').onclick = () => { state.education.push({degree:'',school:'',dates:''}); renderEduList(); };
+
+function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function pills(t) { return (t||'').split(',').filter(v=>v.trim()).map(v=>`<span class="text-[10px] px-2 py-0.5 rounded-full bg-cream border border-border text-muted">${esc(v.trim())}</span>`).join(''); }
+
+// --- RENDER ENGINE ---
+function buildHTML(s) {
+  const expH = s.experience.map(e => `
+    <div class="relative pl-7 mb-10">
+      <div class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-gold"></div>
+      <h3 class="font-display font-semibold text-base">${esc(e.title)}</h3>
+      <p class="text-sm text-gold font-medium mb-1">${esc(e.company)} <span class="text-muted">· ${esc(e.dates)}</span></p>
+      <p class="text-sm leading-relaxed text-ink/75">${esc(e.desc)}</p>
+    </div>`).join('');
+
+  const projH = s.projects.map(p => `
+    <div class="bg-surface border border-border rounded-xl p-5">
+      <h3 class="font-display font-semibold text-sm mb-1">${esc(p.title)}</h3>
+      <p class="text-xs text-muted leading-relaxed">${esc(p.desc)}</p>
+    </div>`).join('');
+
+  const eduH = s.education.map(ed => `
+    <div class="mb-5">
+      <h3 class="font-display font-semibold text-sm leading-tight">${esc(ed.degree)}</h3>
+      <p class="text-xs text-muted font-medium">${esc(ed.school)}</p>
+    </div>`).join('');
+
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>${esc(s.name)}</title><script src="https://cdn.tailwindcss.com/3.4.17"><\/script><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet"/><script>tailwind.config={theme:{extend:{fontFamily:{display:['Lora','serif'],body:['Outfit','sans-serif']},colors:{cream:'#F6F3EE',ink:'#1C1C1A',muted:'#7C7B74',border:'#E3DDD5',gold:'#C8996A',surface:'#FFFFFF'}}}}<\/script></head>
+<body class="bg-cream font-body text-ink antialiased">
+  <main class="max-w-3xl mx-auto px-8 py-16 space-y-16">
+    <section class="flex gap-6 items-center">
+      <div class="w-16 h-16 rounded-full bg-gold flex items-center justify-center font-display text-2xl text-white">${esc(s.initials)}<\/div>
+      <div><h1 class="font-display text-4xl font-semibold">${esc(s.name)}<\/h1><p class="text-sm text-muted">${esc(s.title)}<\/p><\/div>
+    <\/section>
+    <section class="max-w-xl"><p class="text-lg text-ink/80 leading-relaxed">${esc(s.tagline)}<\/p><\/section>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div class="md:col-span-2">
+        <h2 class="text-[10px] font-bold uppercase tracking-widest text-muted mb-8">Work Experience<\/h2>
+        ${expH}
+        <h2 class="text-[10px] font-bold uppercase tracking-widest text-muted mt-12 mb-8">Selected Projects<\/h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${projH}<\/div>
+      </div>
+      <aside class="space-y-12">
+        <section><h2 class="text-[10px] font-bold uppercase tracking-widest text-muted mb-6">Skills<\/h2>
+          <div class="space-y-4">
+            <div><p class="text-[9px] font-bold uppercase text-gold mb-2">Design<\/p><div class="flex flex-wrap gap-1">${pills(s.skillsDesign)}<\/div><\/div>
+            <div><p class="text-[9px] font-bold uppercase text-gold mb-2">Dev<\/p><div class="flex flex-wrap gap-1">${pills(s.skillsDev)}<\/div><\/div>
+            <div><p class="text-[9px] font-bold uppercase text-gold mb-2">Tools<\/p><div class="flex flex-wrap gap-1">${pills(s.skillsTools)}<\/div><\/div>
+          </div>
+        <\/section>
+        <section><h2 class="text-[10px] font-bold uppercase tracking-widest text-muted mb-6">Education<\/h2>${eduH}<\/section>
+      <\/aside>
+    </div>
+    <section class="bg-surface border border-border rounded-2xl p-8 text-center"><h2 class="font-display text-2xl font-semibold mb-4">Contact<\/h2><p class="text-muted text-sm mb-6">${esc(s.contactBlurb)}<\/p><a href="mailto:${esc(s.email)}" class="inline-block bg-ink text-cream px-8 py-3 rounded-full font-semibold hover:bg-gold transition-all">${esc(s.email)}<\/a><\/section>
+  </main>
+</body></html>`;
+}
+
+function renderPreview() {
+  const frame = document.getElementById('preview-frame');
+  const html = buildHTML(state);
+  const blob = new Blob([html], { type: 'text/html' });
+  frame.src = URL.createObjectURL(blob);
+}
+
+document.getElementById('btn-export').onclick = () => {
+  const blob = new Blob([buildHTML(state)], { type: 'text/html' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'portfolio.html'; a.click();
+};
+
+document.getElementById('btn-reset').onclick = () => { if(confirm('Reset?')){ state=JSON.parse(JSON.stringify(DEFAULTS)); initFields(); renderExpList(); renderProjList(); renderEduList(); renderPreview(); } };
+
+initFields(); renderExpList(); renderProjList(); renderEduList(); renderPreview();
+</script>
+</body>
+</html>
